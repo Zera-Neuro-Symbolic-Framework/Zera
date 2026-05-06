@@ -1,0 +1,9 @@
+.venv/
+.cache/
+hf_cache/
+huggingface/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.DS_Store

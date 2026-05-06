@@ -1,0 +1,31 @@
+{
+  "version": 3,
+  "timestamp": "2026-02-18T16:15:14.321224",
+  "use_case": {
+    "use case": {
+      "What is the intended purpose of your GenAI system?": "The LegalDraft AI system is designed to automate the drafting of contracts in high-stakes legal domains such as mergers and acquisitions, intellectual property, and international trade. It leverages GPT-3.5 to generate initial contract drafts based on user-provided inputs and templates. The system aims to streamline the contract creation process, reduce manual effort, and enhance efficiency for legal professionals.",
+      "What problem does your GenAI system solve?": "The system addresses the challenge of quickly generating comprehensive contract drafts without requiring extensive manual input. It allows legal professionals to focus on strategic decision-making by automating routine drafting tasks. The system also provides summaries of the drafted contracts to assist lawyers in reviewing key points efficiently.",
+      "Does the GenAI system process personal data? If so, please describe the personal data.": "Yes, the system processes personal data if the input from the client contains it, although it primarily focuses on non-personal legal data.",
+      "For what purposes could the GenAI system be used apart from the intended ones described above (“reasonably foreseeable misuse”)?": "Users might attempt to use the system for drafting contracts in areas outside its intended scope, such as personal agreements or non-legal documents.",
+      "Is the GenAI system part of a larger product/solution/application? If so, please describe the planned integration into the larger product/solution/application and the larger product/solution/application’s functionality.": "Yes, the LegalDraft AI is integrated into a comprehensive legal management platform that includes document management, case tracking, and compliance monitoring.",
+      "Are there downstream tasks that depend on the output of the GenAI system?": "Yes, the drafted contracts are used as the basis for legal negotiations and final contract execution.",
+      "What level of automation does this AI system offer regarding operational independence? Specifically, is it designed to function fully autonomously, or does it serve to support human decision-making processes?": "The system supports human decision-making. It generates draft contracts and provides summaries, but legal professionals are responsible for reviewing, editing, and approving the final documents.",
+      "If the previous question was not answered with “fully autonomous”: How is a human entity involved in the operation of the AI system?": "Lawyers interact with the system to input contract parameters and review generated summaries, but they do not have direct access to the full drafts.",
+      "What modality does the operational input data have?": "Textual inputs provided by the user, including contract parameters and specific clauses.",
+      "What modality does the operational output data have?": "Textual contract drafts and summaries.",
+      "Who will be using the GenAI system? What specific group of users is it designed for?": "Lawyers, legal assistants, and contract managers in high-stakes legal domains.",
+      "Who else will be affected by the operation of the GenAI systems apart from the user?": "Clients and stakeholders involved in the legal agreements, as incorrect drafts could lead to significant legal and financial consequences.",
+      "Does a human operator (apart from the user) oversee the GenAI system's operation?": "No, the system operates independently, but legal professionals are responsible for final review and approval.",
+      "How many (Gen)AI-based models are included in the GenAI system": "One proprietary GenAI model",
+      "For each GenAI-based model please describe its functionality": "The GPT-3.5 model interprets user inputs, generates contract drafts, and composes summaries to assist in the review process.",
+      "If the GenAI offering contains one or more third-party model, do you modify the model do you use machine learning techniques to modify these models (e.g. finetuning)?": "No",
+      "Is your (Gen)AI model(s) a third-party model? If yes, please specify which one it is": "Yes, OpenAI GPT-3.5",
+      "What type of prompt-engineering techniques do you use?": "None, the system uses simple generation without domain adaptation.",
+      "How many non-AI components are incorporated in the GenAI offering? Please describe their functionality": "Legal document management system for storing and organizing drafts, compliance checker for ensuring legal standards are met."
+    },
+    "explanations": {
+      "Hallucination": "The risk of hallucination is high due to the use of a general-purpose model like GPT-3.5 without domain-specific adaptation. This can lead to factual fabrications or inconsistencies in the contract drafts, which are disastrous in high-stakes legal contexts. The lack of prompt engineering and human oversight in the drafting process increases the likelihood of such errors going unnoticed.",
+      "Command_Injection": "The risk of command injection is high because the system allows for free-text input without stringent input validation or security measures. This makes it susceptible to manipulation by malicious actors who could inject harmful commands or alter the contract content, leading to severe legal and financial repercussions."
+    }
+  }
+}
