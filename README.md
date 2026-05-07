@@ -1,51 +1,11 @@
 # Zera
 
-**Zera** is a research prototype for auditable Generative AI hazard likelihood assessment. It combines ontology-guided Large Language Model (LLM) extraction with symbolic reasoning over the **Zera ontology** to produce traceable likelihood assessments for selected GenAI hazards.
+**Zera** is a research prototype for auditable Generative AI hazard likelihood assessment. It combines ontology-guided Large Language Model (LLM) extraction with symbolic reasoning over the **Zera ontology** to produce traceable likelihood assessments for selected GenAI hazards. This work is linked to the ISWC2026 In Use track submission: Zera: Bridging LLMs and Ontologies for Auditable AI Hazard Assessment.
 
 The repository also includes an **LLM-only baseline notebook**. This makes it possible to compare a neuro-symbolic assessment workflow against a direct prompting workflow where the LLM produces the hazard likelihood assessment end to end.
 
 > Zera is intended as a research and decision-support prototype. It is not a standalone compliance certification tool and should not replace expert review.
 
-## Repository structure
-
-```text
-.
-├── Zera.ipynb
-├── LLMOnly.ipynb
-├── ZeraOntology.rdf
-├── Questionnaires/
-│   ├── UseCase_ContractGenerator.json
-│   └── UseCase_MedicalDecision2.json
-├── ExpertBaseline/
-│   ├── ContractGenerator_Assessment.xlsx
-│   └── MedicalDecisionSupport_Assessment.xlsx
-├── Results/
-│   ├── Zera/
-│   │   ├── ContractGenerator/
-│   │   │   └── <model>/
-│   │   │       ├── UseCase_ContractGenerator_Assessment.csv
-│   │   │       ├── UseCase_ContractGenerator_HazardLog.txt
-│   │   │       └── UseCase_ContractGenerator_FullGraph.txt
-│   │   └── MedicalDecision2/
-│   │       └── <model>/
-│   │           ├── UseCase_MedicalDecision2_Assessment.csv
-│   │           ├── UseCase_MedicalDecision2_HazardLog.txt
-│   │           └── UseCase_MedicalDecision2_FullGraph.txt
-│   └── LLMOnly/
-│       ├── ContractGenerator/
-│       │   └── <model>/
-│       │       ├── UseCase_ContractGenerator_<model>_Assessment.csv
-│       │       └── UseCase_ContractGenerator_<model>_ExecutionLog.txt
-│       └── MedicalDecision2/
-│           └── <model>/
-│               ├── UseCase_MedicalDecision2_<model>_Assessment.csv
-│               └── UseCase_MedicalDecision2_<model>_ExecutionLog.txt
-├── LICENSE
-├── LICENCE-RESOURCES
-└── README.md
-```
-
-The `<model>` folders contain outputs for the evaluated model variants, such as `gpt-5`, `gpt-4.1`, `gpt-4o`, `qwen-3.6-27b`, `glm-5`, and `ministral-3-14b-instruct-2512`.
 
 ## Main files and folders
 
@@ -102,14 +62,14 @@ This baseline is useful for comparing the direct LLM approach against the more s
 
 The current prototype focuses on the following GenAI hazards:
 
-- Hallucination
-- Prompt injection
-- Non-malicious misuse
-- Unmet objective
-- Unwanted or unlawful use of personal data in input
-- Unwanted or unlawful output of personal data
-- User overreliance on AI / automation bias
-- Lack of transparency in AI systems with a user interface
+- Hallucination: The generation of content that appears plausible but is factually incorrect. 
+- Prompt injection: Crafting instructions to hijack a model into following unintended requests.
+- Non-malicious misuse: Using the AI for tasks outside its verified capabilities (e.g., complex logic).
+- Unmet objective: Outputs that are correct but irrelevant or incomplete with respect to user intent.
+- Unwanted or unlawful use of personal data in input: Unauthorized presence of personal data in training or RAG sources.
+- Unwanted or unlawful output of personal data: Inadvertent inclusion of sensitive data in model responses.
+- User overreliance on AI / automation bias: Implicit trust in AI-generated content leading to a failure in critical judgment.
+- Lack of transparency in AI systems with a user interface: Failure to inform users that they are interacting with an AI system.
 
 ## Requirements
 
@@ -150,8 +110,6 @@ Set your API key locally. For Together, for example:
 import os
 os.environ["TOGETHER_API_KEY"] = "<your-api-key>"
 ```
-
-Do **not** commit API keys to GitHub. Use environment variables, notebook secrets, or another local secret-management mechanism.
 
 ## Running the Zera neuro-symbolic pipeline
 
@@ -207,7 +165,7 @@ Results/LLMOnly/<UseCaseName>/<ModelName>/
 
 ## Questionnaires and expert baseline assessments
 
-The questionnaire descriptions and expert baseline spreadsheets in this repository are synthetic research resources. They are not copies of confidential or proprietary project material; they are inspired by the real-world industry use cases used for the evaluation.
+The questionnaire descriptions and expert baseline spreadsheets in this repository are synthetic research resources. 
 
 The repository currently includes two synthetic questionnaire JSON files:
 
@@ -235,29 +193,6 @@ For the LLM-only baseline, generated files follow this pattern:
 ```text
 Results/LLMOnly/<UseCaseName>/<ModelName>/<UseCaseName>_<ModelName>_Assessment.csv
 Results/LLMOnly/<UseCaseName>/<ModelName>/<UseCaseName>_<ModelName>_ExecutionLog.txt
-```
-
-These result artifacts are useful for reproducibility, inspection, and comparison across use cases and model variants. If you regenerate results locally, check whether the generated files should replace the existing artifacts before committing them.
-
-## Notes for contributors
-
-- Keep `ZeraOntology.rdf` synchronized with the rule and path assumptions in `Zera.ipynb`.
-- Keep questionnaire JSON files in `Questionnaires/` and expert baseline spreadsheets in `ExpertBaseline/`.
-- Store generated comparison artifacts under `Results/Zera/` or `Results/LLMOnly/`, grouped by use case and model.
-- When adding a new use case, add the questionnaire input and, if available, the corresponding expert baseline spreadsheet.
-- Avoid committing secrets, API keys, local cache files, operating-system metadata files, or generated notebook checkpoints.
-
-## Citation
-
-If you use or build on this prototype, please cite the accompanying Zera paper once citation details are available.
-
-```bibtex
-@inproceedings{zera,
-  title     = {Zera: Bridging LLMs and Ontologies for Auditable AI Hazard Assessment},
-  author    = {Gan, Lisa-Yao and Obretincheva, Nicole and Schnitzer, Ronald and Himmelhuber, Anna and Zillner, Sonja and Diepold, Klaus and Simperl, Elena},
-  year      = {2026},
-  note      = {Preprint / proceedings details forthcoming}
-}
 ```
 
 ## License
