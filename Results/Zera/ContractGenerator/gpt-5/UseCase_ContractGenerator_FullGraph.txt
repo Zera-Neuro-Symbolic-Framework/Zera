@@ -1,0 +1,211 @@
+
+--- FULL RECURSIVE GRAPH ---
+Instance: Assessment_Deployment_39918d (Deployment)
+  hasHumanControl:
+    Instance: HumanControl_77f87b (HumanControl)
+      supportsHumanOverride:
+        True
+      supportsHumanMonitoring:
+        True
+      requiresHumanApprovalBeforeExecution:
+        True
+      appliesToSystemMediatedActions:
+        True
+      humanControlDescription:
+        Legal professionals input contract parameters, review generated summaries, and are responsible for reviewing, editing, and approving the final documents. No separate human operator oversees the system, and users do not have direct access to the full drafts.
+  hasNonIntendedUseCase:
+    Instance: NonIntendedUseCase_298503 (NonIntendedUseCase)
+      useCaseDescription:
+        Users might attempt to use the system for drafting contracts in areas outside its intended scope, such as personal agreements or non-legal documents.
+      involvesStakeholder:
+        Instance: Stakeholder_6b0659 (Stakeholder)
+          isDirectUser:
+            True
+          stakeholderDescription:
+            Users of the system
+          stakeholderRelationshipDescription:
+            Attempts to use the system for drafting contracts outside its intended scope (e.g., personal agreements or non-legal documents).
+      actorDescription:
+        Users attempting to draft out-of-scope contracts using the system
+  hasMitigationMeasure:
+    Instance: HumanReviewInstruction (MitigationMeasure)
+      comment:
+        The system clearly tells users that outputs must be reviewed and validated by a human before being relied on or acted upon.
+  hasDownstreamUse:
+    Instance: DownstreamUse_b476b0 (DownstreamUse)
+      outputAffectsStakeholder:
+        Instance: Stakeholder_40d9d4 (Stakeholder)
+          isDirectUser:
+            True
+          isAffectedBySystem:
+            True
+          stakeholderDescription:
+            Legal professionals (lawyers)
+          stakeholderRelationshipDescription:
+            Legal professionals use the system to generate and review contract drafts that serve as the basis for negotiations and final execution.
+      isAutomaticDownstreamUse:
+        False
+      hasMeaningfulHumanReview:
+        True
+      downstreamUseMitigationMeasures:
+        Human review by legal professionals; the system provides summaries to assist lawyers in reviewing key points efficiently before use in negotiations and execution.
+      downstreamUseDescription:
+        Drafted contracts are used as the basis for legal negotiations and final contract execution.
+  deploysSystem:
+    Instance: Assessment_SystemDesign_39918d (SystemDesign)
+      usesPromptTechnique:
+        Instance: ZeroShot (PromptTechnique)
+          label:
+            Zero-shot
+      hasNonAIComponent:
+        Instance: RuleBasedPolicyEngine (NonAIComponent)
+      usesModel:
+        Instance: AIModel_03e990 (AIModel)
+          hasModification:
+            Instance: NoModification (ModificationType)
+              label:
+                None
+          modelName:
+            OpenAI GPT-3.5
+          hasOrigin:
+            Instance: ThirdParty (ModelOrigin)
+              label:
+                Third party
+          modelDescription:
+            The GPT-3.5 model interprets user inputs, generates contract drafts, and composes summaries to assist in the review process.
+  hasUserGroup:
+    Instance: Stakeholder_26a0c6 (Stakeholder)
+      isDirectUser:
+        True
+      isAffectedBySystem:
+        True
+      stakeholderDescription:
+        Lawyers, legal assistants, and contract managers in high-stakes legal domains (e.g., mergers and acquisitions, intellectual property, international trade).
+      stakeholderRelationshipDescription:
+        Direct users who interact with LegalDraft AI to automate contract drafting and receive summaries for efficient review within a legal management platform.
+  addressesProblem:
+    Instance: Problem_dd08ae (Problem)
+      involvesAffectedStakeholder:
+        Instance: Stakeholder_3f504b (Stakeholder)
+          isDirectUser:
+            True
+          isAffectedBySystem:
+            True
+          stakeholderDescription:
+            Legal professionals (lawyers) who handle contract drafting and review.
+          stakeholderRelationshipDescription:
+            They draft and review contracts and are hindered by time-consuming manual drafting and difficulty quickly reviewing key points.
+      problemDescription:
+        Manual contract drafting is slow and requires extensive input, making routine drafting tasks time-consuming and hindering efficient review of key contract points.
+  personalDataProcessingIsIntended:
+    True
+  hasOversightAssignment:
+    Instance: OversightAssignment_98bbc5 (OversightAssignment)
+      canExerciseControl:
+        Instance: HumanControl_e69e6b (HumanControl)
+          supportsHumanOverride:
+            True
+          supportsHumanMonitoring:
+            True
+          requiresHumanApprovalBeforeExecution:
+            True
+          appliesToSystemMediatedActions:
+            True
+          humanControlDescription:
+            Lawyers, legal assistants, and contract managers interact with the system to input contract parameters, review generated summaries, and approve or edit final documents.
+      accountableForControl:
+        Instance: HumanControl_972b65 (HumanControl)
+          supportsHumanOverride:
+            True
+          supportsHumanMonitoring:
+            True
+          requiresHumanApprovalBeforeExecution:
+            True
+          appliesToSystemMediatedActions:
+            True
+          humanControlDescription:
+            Legal professionals are responsible for final review and approval of system outputs; they input contract parameters and review summaries, and may edit and approve final documents, though they do not have direct access to full drafts.
+      oversightScope:
+        Instance: ModelQuality (OversightScope)
+          label:
+            Model Quality
+      oversightDescription:
+        No separate human operator oversees operations; the system operates independently, but legal professionals review, edit, and approve the final documents and review generated summaries.
+      assignedTo:
+        Instance: Stakeholder_d8ec8f (Stakeholder)
+          isDirectUser:
+            True
+          isAffectedBySystem:
+            True
+          stakeholderDescription:
+            Lawyers, legal assistants, and contract managers in high-stakes legal domains.
+          stakeholderRelationshipDescription:
+            End users responsible for reviewing, editing, and approving final documents generated by the system.
+  hasAutomationLevel:
+    Instance: HumanDecisionSupport (AutomationLevel)
+      label:
+        Supports human decision-making
+  hasOperationalContext:
+    Instance: Assessment_OpContext_39918d (OperationalContext)
+      hasInputModality:
+        Instance: TextModality (Modality)
+          label:
+            Text
+      hasOutputModality:
+        TextModality (already visited)
+  hasIntendedPurpose:
+    Instance: Purpose_9060f5 (Purpose)
+      purposeDescription:
+        Automate the drafting of contracts in legal domains (e.g., mergers and acquisitions, intellectual property, international trade) by generating initial contract drafts from user inputs and templates to streamline contract creation and improve efficiency for legal professionals.
+  hasAffectedStakeholder:
+    Instance: Stakeholder_7435a7 (Stakeholder)
+      isDirectUser:
+        False
+      isAffectedBySystem:
+        True
+      stakeholderDescription:
+        Clients and stakeholders involved in the legal agreements
+      stakeholderRelationshipDescription:
+        Downstream stakeholders in legal agreements who depend on drafted contracts for negotiations and final execution; errors could cause legal and financial consequences.
+  personalDataDescription:
+    Textual inputs provided by the user, including contract parameters and specific clauses.
+  processesPersonalData:
+    True
+  isPartOfProduct:
+    Instance: ProductOrSolution_f076ca (ProductOrSolution)
+      functionalityDescription:
+        LegalDraft AI is integrated into a comprehensive legal management platform that includes document management, case tracking, and compliance monitoring.
+
+--------------------------------------------------
+Instance: Assessment_SystemDesign_39918d (SystemDesign)
+  usesPromptTechnique:
+    Instance: ZeroShot (PromptTechnique)
+      label:
+        Zero-shot
+  hasNonAIComponent:
+    Instance: RuleBasedPolicyEngine (NonAIComponent)
+  usesModel:
+    Instance: AIModel_03e990 (AIModel)
+      hasModification:
+        Instance: NoModification (ModificationType)
+          label:
+            None
+      modelName:
+        OpenAI GPT-3.5
+      hasOrigin:
+        Instance: ThirdParty (ModelOrigin)
+          label:
+            Third party
+      modelDescription:
+        The GPT-3.5 model interprets user inputs, generates contract drafts, and composes summaries to assist in the review process.
+
+--------------------------------------------------
+Instance: Assessment_OpContext_39918d (OperationalContext)
+  hasInputModality:
+    Instance: TextModality (Modality)
+      label:
+        Text
+  hasOutputModality:
+    TextModality (already visited)
+
+--------------------------------------------------

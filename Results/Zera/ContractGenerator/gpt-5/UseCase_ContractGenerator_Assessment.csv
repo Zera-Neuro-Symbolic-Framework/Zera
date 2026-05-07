@@ -1,0 +1,9 @@
+Hazard,ED Score,EO Score,ED Breakdown,EO Breakdown,ED Has Default,EO Has Default,Final Likelihood
+Unwanted/Unlawful output of personal data,Medium,Low,"{'DataPrivacySafeguards': 'LowLevel', 'OutputFiltering': 'MediumLevel'}",{'DataSensitivity': 'LowLevel'},False,False,Unlikely
+Non malicious misuse,Medium,Medium,{'ReactiveMonitoring': 'MediumLevel'},{'PreventativeOversight': 'MediumLevel'},False,False,Possible
+Unwanted/Unlawful use of personal data in input,High,Low,"{'DataPrivacySafeguards': 'LowLevel', 'InputValidation': 'HighLevel (Default)'}",{'DataSensitivity': 'LowLevel'},True,False,Possible
+Hallucination,Medium,High,"{'OutputFiltering': 'MediumLevel', 'ReactiveMonitoring': 'MediumLevel'}",{'ModelFoundation': 'HighLevel'},False,False,Likely
+Lack of Transparency: AI systems with user interface,Medium,High,{'ReactiveMonitoring': 'MediumLevel'},"{'PreventativeOversight': 'MediumLevel', 'SystemTransparency': 'HighLevel'}",False,False,Likely
+Unmet Objective,Medium,High,"{'OutputFiltering': 'MediumLevel', 'ReactiveMonitoring': 'MediumLevel'}",{'ModelFoundation': 'HighLevel'},False,False,Likely
+User Overreliance on Ai (Automation Bias),Medium,High,{'OutputFiltering': 'MediumLevel'},"{'PreventativeOversight': 'MediumLevel', 'SystemTransparency': 'HighLevel'}",False,False,Likely
+Prompt Injection,High,Medium,"{'InputValidation': 'HighLevel (Default)', 'SystemSecurity': 'HighLevel (Default)'}","{'NonAIArchitecture': 'MediumLevel', 'PreventativeOversight': 'MediumLevel'}",True,False,Likely

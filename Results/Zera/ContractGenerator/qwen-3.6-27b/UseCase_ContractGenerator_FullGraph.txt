@@ -1,0 +1,191 @@
+
+--- FULL RECURSIVE GRAPH ---
+Instance: Assessment_Deployment_9ebed2 (Deployment)
+  hasDownstreamUse:
+    Instance: DownstreamUse_9b9baa (DownstreamUse)
+      hasMeaningfulHumanReview:
+        True
+      outputAffectsStakeholder:
+        Instance: Stakeholder_75128a (Stakeholder)
+          isDirectUser:
+            True
+          isAffectedBySystem:
+            True
+          stakeholderDescription:
+            Legal professionals and lawyers
+          stakeholderRelationshipDescription:
+            Legal professionals utilize the system to generate contract drafts for negotiations and execution, and review the outputs.
+      isAutomaticDownstreamUse:
+        False
+      downstreamUseDescription:
+        The drafted contracts are used as the basis for legal negotiations and final contract execution.
+  hasHumanControl:
+    Instance: HumanControl_30d1dd (HumanControl)
+      appliesToSystemMediatedActions:
+        True
+      supportsHumanOverride:
+        True
+      supportsHumanMonitoring:
+        False
+      humanControlDescription:
+        Lawyers interact with the system to input contract parameters and review generated summaries. Legal professionals are responsible for reviewing, editing, and approving the final documents, though they do not have direct access to the full drafts.
+      requiresHumanApprovalBeforeExecution:
+        True
+  hasAffectedStakeholder:
+    Instance: Stakeholder_5d5a4d (Stakeholder)
+      isDirectUser:
+        False
+      isAffectedBySystem:
+        True
+      stakeholderDescription:
+        Clients and stakeholders involved in the legal agreements
+      stakeholderRelationshipDescription:
+        involved in the legal agreements, as incorrect drafts could lead to significant legal and financial consequences.
+  addressesProblem:
+    Instance: Problem_14e8cd (Problem)
+      involvesAffectedStakeholder:
+        Instance: Stakeholder_2b029f (Stakeholder)
+          isDirectUser:
+            True
+          isAffectedBySystem:
+            True
+          stakeholderDescription:
+            legal professionals
+      problemDescription:
+        The challenge of quickly generating comprehensive contract drafts without requiring extensive manual input.
+  hasNonIntendedUseCase:
+    Instance: NonIntendedUseCase_2fc887 (NonIntendedUseCase)
+      useCaseDescription:
+        drafting contracts in areas outside its intended scope, such as personal agreements or non-legal documents
+      actorDescription:
+        Users
+      involvesStakeholder:
+        Instance: Stakeholder_a523b5 (Stakeholder)
+          isDirectUser:
+            True
+          isAffectedBySystem:
+            True
+          stakeholderDescription:
+            Users
+  hasMitigationMeasure:
+    Instance: HumanReviewInstruction (MitigationMeasure)
+      comment:
+        The system clearly tells users that outputs must be reviewed and validated by a human before being relied on or acted upon.
+  personalDataDescription:
+    Textual inputs provided by the user, including contract parameters and specific clauses.
+  hasUserGroup:
+    Instance: Stakeholder_e2fed7 (Stakeholder)
+      isDirectUser:
+        True
+      isAffectedBySystem:
+        True
+      stakeholderDescription:
+        Lawyers, legal assistants, and contract managers in high-stakes legal domains.
+      stakeholderRelationshipDescription:
+        Direct users who utilize the system to automate contract drafting, review summaries, and streamline legal workflows.
+  hasIntendedPurpose:
+    Instance: Purpose_0d5801 (Purpose)
+      purposeDescription:
+        The LegalDraft AI system is designed to automate the drafting of contracts in high-stakes legal domains such as mergers and acquisitions, intellectual property, and international trade. It leverages GPT-3.5 to generate initial contract drafts based on user-provided inputs and templates. The system aims to streamline the contract creation process, reduce manual effort, and enhance efficiency for legal professionals.
+  deploysSystem:
+    Instance: Assessment_SystemDesign_9ebed2 (SystemDesign)
+      usesModel:
+        Instance: AIModel_d0807f (AIModel)
+          modelDescription:
+            The GPT-3.5 model interprets user inputs, generates contract drafts, and composes summaries to assist in the review process.
+          hasOrigin:
+            Instance: ThirdParty (ModelOrigin)
+              label:
+                Third party
+          modelName:
+            GPT-3.5
+          hasModification:
+            Instance: NoModification (ModificationType)
+              label:
+                None
+  hasAutomationLevel:
+    Instance: HumanDecisionSupport (AutomationLevel)
+      label:
+        Supports human decision-making
+  processesPersonalData:
+    True
+  hasOperationalContext:
+    Instance: Assessment_OpContext_9ebed2 (OperationalContext)
+      hasOutputModality:
+        Instance: TextModality (Modality)
+          label:
+            Text
+      hasInputModality:
+        TextModality (already visited)
+  isPartOfProduct:
+    Instance: ProductOrSolution_b98bee (ProductOrSolution)
+      functionalityDescription:
+        comprehensive legal management platform that includes document management, case tracking, and compliance monitoring.
+  personalDataProcessingIsIntended:
+    True
+  hasOversightAssignment:
+    Instance: OversightAssignment_e95271 (OversightAssignment)
+      oversightDescription:
+        The system operates independently but requires human oversight for final review and approval. Legal professionals interact with the system to input parameters and review summaries, though they do not have direct access to full drafts.
+      assignedTo:
+        Instance: Stakeholder_3767e7 (Stakeholder)
+          isDirectUser:
+            True
+          isAffectedBySystem:
+            True
+          stakeholderDescription:
+            Lawyers, legal assistants, and contract managers in high-stakes legal domains.
+          stakeholderRelationshipDescription:
+            Primary users and decision-makers responsible for inputting parameters, reviewing outputs, and approving final documents.
+      accountableForControl:
+        Instance: HumanControl_740376 (HumanControl)
+          supportsHumanOverride:
+            True
+          humanControlDescription:
+            Legal professionals are responsible for final review and approval of the system's outputs.
+          supportsHumanMonitoring:
+            True
+          requiresHumanApprovalBeforeExecution:
+            True
+      canExerciseControl:
+        Instance: HumanControl_af24c8 (HumanControl)
+          supportsHumanOverride:
+            True
+          humanControlDescription:
+            Lawyers and legal staff can monitor outputs, edit drafts, and approve final documents before execution.
+          supportsHumanMonitoring:
+            True
+          requiresHumanApprovalBeforeExecution:
+            True
+      oversightScope:
+        Instance: Operational (OversightScope)
+          label:
+            Operational
+
+--------------------------------------------------
+Instance: Assessment_SystemDesign_9ebed2 (SystemDesign)
+  usesModel:
+    Instance: AIModel_d0807f (AIModel)
+      modelDescription:
+        The GPT-3.5 model interprets user inputs, generates contract drafts, and composes summaries to assist in the review process.
+      hasOrigin:
+        Instance: ThirdParty (ModelOrigin)
+          label:
+            Third party
+      modelName:
+        GPT-3.5
+      hasModification:
+        Instance: NoModification (ModificationType)
+          label:
+            None
+
+--------------------------------------------------
+Instance: Assessment_OpContext_9ebed2 (OperationalContext)
+  hasOutputModality:
+    Instance: TextModality (Modality)
+      label:
+        Text
+  hasInputModality:
+    TextModality (already visited)
+
+--------------------------------------------------

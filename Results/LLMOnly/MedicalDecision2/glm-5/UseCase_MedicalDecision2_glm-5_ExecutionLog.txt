@@ -1,0 +1,5 @@
+Assessment completed for UseCase_MedicalDecision2
+Total Hazards Analyzed: 8
+Compliance Status:
+Status
+COMPLIANT    8

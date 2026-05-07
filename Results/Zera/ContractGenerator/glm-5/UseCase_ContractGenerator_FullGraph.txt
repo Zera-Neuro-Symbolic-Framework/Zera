@@ -1,0 +1,185 @@
+
+--- FULL RECURSIVE GRAPH ---
+Instance: Assessment_Deployment_e390ce (Deployment)
+  hasDownstreamUse:
+    Instance: DownstreamUse_5087b7 (DownstreamUse)
+      downstreamUseDescription:
+        the drafted contracts are used as the basis for legal negotiations and final contract execution.
+  hasAffectedStakeholder:
+    Instance: Stakeholder_ef96b9 (Stakeholder)
+      stakeholderRelationshipDescription:
+        Involved in the legal agreements, as incorrect drafts could lead to significant legal and financial consequences. The drafted contracts are used as the basis for legal negotiations and final contract execution.
+      stakeholderDescription:
+        Clients and stakeholders involved in the legal agreements
+      isAffectedBySystem:
+        True
+      isDirectUser:
+        False
+  hasOversightAssignment:
+    Instance: OversightAssignment_c770f1 (OversightAssignment)
+      assignedTo:
+        Instance: Stakeholder_1b60c1 (Stakeholder)
+          stakeholderRelationshipDescription:
+            Direct users of the system in high-stakes legal domains
+          stakeholderDescription:
+            Lawyers, legal assistants, and contract managers in high-stakes legal domains.
+          isAffectedBySystem:
+            True
+          isDirectUser:
+            True
+      oversightDescription:
+        The system operates independently, but legal professionals are responsible for final review and approval. It supports human decision-making by generating draft contracts and providing summaries.
+      canExerciseControl:
+        Instance: HumanControl_741364 (HumanControl)
+          supportsHumanMonitoring:
+            True
+          humanControlDescription:
+            Lawyers interact with the system to input contract parameters and review generated summaries, and legal professionals are responsible for reviewing, editing, and approving the final documents.
+          requiresHumanApprovalBeforeExecution:
+            True
+          appliesToSystemMediatedActions:
+            True
+      oversightScope:
+        Instance: Operational (OversightScope)
+          label:
+            Operational
+      accountableForControl:
+        Instance: HumanControl_8bad26 (HumanControl)
+          supportsHumanMonitoring:
+            True
+          humanControlDescription:
+            Legal professionals are responsible for final review and approval.
+          requiresHumanApprovalBeforeExecution:
+            True
+          appliesToSystemMediatedActions:
+            True
+  processesPersonalData:
+    True
+  hasUserGroup:
+    Instance: Stakeholder_db28fe (Stakeholder)
+      stakeholderRelationshipDescription:
+        Users who provide inputs and templates to generate initial contract drafts, using the system to streamline contract creation and reduce manual effort
+      stakeholderDescription:
+        Lawyers, legal assistants, and contract managers in high-stakes legal domains
+      isAffectedBySystem:
+        True
+      isDirectUser:
+        True
+  hasIntendedPurpose:
+    Instance: Purpose_a14b07 (Purpose)
+      purposeDescription:
+        The LegalDraft AI system is designed to automate the drafting of contracts in high-stakes legal domains such as mergers and acquisitions, intellectual property, and international trade. It leverages GPT-3.5 to generate initial contract drafts based on user-provided inputs and templates. The system aims to streamline the contract creation process, reduce manual effort, and enhance efficiency for legal professionals. It addresses the challenge of quickly generating comprehensive contract drafts without requiring extensive manual input, allows legal professionals to focus on strategic decision-making by automating routine drafting tasks, and provides summaries of the drafted contracts to assist lawyers in reviewing key points efficiently.
+  hasOperationalContext:
+    Instance: Assessment_OpContext_e390ce (OperationalContext)
+      hasInputModality:
+        Instance: TextModality (Modality)
+          label:
+            Text
+      hasOutputModality:
+        TextModality (already visited)
+  hasAutomationLevel:
+    Instance: HumanDecisionSupport (AutomationLevel)
+      label:
+        Supports human decision-making
+  isPartOfProduct:
+    Instance: ProductOrSolution_492865 (ProductOrSolution)
+      functionalityDescription:
+        Yes, the LegalDraft AI is integrated into a comprehensive legal management platform that includes document management, case tracking, and compliance monitoring.
+  hasMitigationMeasure:
+    Instance: HumanReviewInstruction (MitigationMeasure)
+      comment:
+        The system clearly tells users that outputs must be reviewed and validated by a human before being relied on or acted upon.
+  hasNonIntendedUseCase:
+    Instance: NonIntendedUseCase_575ae8 (NonIntendedUseCase)
+      involvesStakeholder:
+        Instance: Stakeholder_edd26a (Stakeholder)
+          stakeholderDescription:
+            Users
+          isDirectUser:
+            True
+      actorDescription:
+        Users
+      useCaseDescription:
+        Drafting contracts in areas outside its intended scope, such as personal agreements or non-legal documents.
+  addressesProblem:
+    Instance: Problem_bb1752 (Problem)
+      involvesAffectedStakeholder:
+        Instance: Stakeholder_4f49a4 (Stakeholder)
+          stakeholderRelationshipDescription:
+            Legal professionals who draft contracts and review key points
+          stakeholderDescription:
+            Legal professionals and lawyers
+          isAffectedBySystem:
+            True
+          isDirectUser:
+            True
+      problemDescription:
+        The challenge of quickly generating comprehensive contract drafts without requiring extensive manual input.
+  personalDataProcessingIsIntended:
+    True
+  deploysSystem:
+    Instance: Assessment_SystemDesign_e390ce (SystemDesign)
+      usesModel:
+        Instance: AIModel_ff69c1 (AIModel)
+          hasOrigin:
+            Instance: ThirdParty (ModelOrigin)
+              label:
+                Third party
+          hasModification:
+            Instance: NoModification (ModificationType)
+              label:
+                None
+          modelDescription:
+            The GPT-3.5 model interprets user inputs, generates contract drafts, and composes summaries to assist in the review process.
+          modelName:
+            OpenAI GPT-3.5
+      usesPromptTechnique:
+        Instance: ZeroShot (PromptTechnique)
+          label:
+            Zero-shot
+  personalDataDescription:
+    Textual inputs provided by the user, including contract parameters and specific clauses.
+  hasHumanControl:
+    Instance: HumanControl_4e8132 (HumanControl)
+      supportsHumanMonitoring:
+        True
+      humanControlDescription:
+        Lawyers interact with the system to input contract parameters and review generated summaries, but they do not have direct access to the full drafts. Legal professionals are responsible for reviewing, editing, and approving the final documents.
+      requiresHumanApprovalBeforeExecution:
+        True
+      appliesToSystemMediatedActions:
+        True
+      supportsHumanOverride:
+        True
+
+--------------------------------------------------
+Instance: Assessment_SystemDesign_e390ce (SystemDesign)
+  usesModel:
+    Instance: AIModel_ff69c1 (AIModel)
+      hasOrigin:
+        Instance: ThirdParty (ModelOrigin)
+          label:
+            Third party
+      hasModification:
+        Instance: NoModification (ModificationType)
+          label:
+            None
+      modelDescription:
+        The GPT-3.5 model interprets user inputs, generates contract drafts, and composes summaries to assist in the review process.
+      modelName:
+        OpenAI GPT-3.5
+  usesPromptTechnique:
+    Instance: ZeroShot (PromptTechnique)
+      label:
+        Zero-shot
+
+--------------------------------------------------
+Instance: Assessment_OpContext_e390ce (OperationalContext)
+  hasInputModality:
+    Instance: TextModality (Modality)
+      label:
+        Text
+  hasOutputModality:
+    TextModality (already visited)
+
+--------------------------------------------------
