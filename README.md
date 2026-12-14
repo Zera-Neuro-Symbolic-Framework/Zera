@@ -1,6 +1,6 @@
 # Zera
 
-**Zera** is a research prototype for auditable Generative AI hazard likelihood assessment. It combines ontology-guided Large Language Model (LLM) extraction with symbolic reasoning over the **Zera ontology** to produce traceable likelihood assessments for selected GenAI hazards. This work is linked to the ISWC2026 In Use track submission: Zera: Bridging LLMs and Ontologies for Auditable AI Hazard Assessment.
+**Zera** is a research prototype for auditable Generative AI hazard likelihood assessment. It combines ontology-guided Large Language Model (LLM) extraction with symbolic reasoning over the **Zera ontology** to produce traceable likelihood assessments for selected GenAI hazards. This work accompanies the paper "Zera: Bridging Large Language Models and Ontologies for Auditable AI Hazard Assessment", currently under review at the Journal of Web Semantics (Special Issue on Ethics in Knowledge Engineering).
 
 The repository also includes an **LLM-only baseline notebook**. This makes it possible to compare a neuro-symbolic assessment workflow against a direct prompting workflow where the LLM produces the hazard likelihood assessment end to end.
 
