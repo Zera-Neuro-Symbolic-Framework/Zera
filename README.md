@@ -94,8 +94,8 @@ The notebooks currently use Together-hosted models / OpenAI-compatible chat-comp
 Clone the repository:
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/Zera-Neuro-Symbolic-Framework/Zera.git
+cd Zera
 ```
 
 Make sure the ontology file is available at the repository root:
